@@ -37,3 +37,21 @@ Materi yang Dipelajari
 Kesulitan
 
 Kesulitan yang ditemukan adalah memahami penggunaan array dan function serta menggabungkan beberapa fungsi dalam satu program.
+
+## Skenario Pengujian
+
+### Soal 1 - Inventaris Laboratorium
+1. Menampilkan data inventaris awal.
+2. Menambahkan barang baru.
+3. Menguji nama barang kosong.
+4. Menguji barang duplikat.
+5. Mencari barang.
+6. Menghapus barang.
+
+### Soal 2 - Pengolahan Nilai
+1. Menampilkan data nilai awal.
+2. Menghitung rata-rata nilai.
+3. Menghitung jumlah siswa tuntas.
+4. Menguji array kosong.
+5. Menggunakan data nilai kedua.
+6. Menampilkan status ketuntasan siswa.
