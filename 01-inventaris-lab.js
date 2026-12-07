@@ -6,12 +6,12 @@ Tugas : Integrasi Array dan Function
 Soal  : 1 - Inventaris Laboratorium Komputer
 */
 
-// Data awal inventaris menggunakan array biasa
+// Data awal inventaris
 let namaBarang = ["Komputer", "Keyboard", "Mouse"];
 let jumlahBarang = [10, 15, 15];
 
 // Menampilkan seluruh data inventaris
-function tampilkanBarang() {
+function tampilkanBarang(namaBarang, jumlahBarang) {
     console.log("\n=== DATA INVENTARIS LAB ===");
 
     if (namaBarang.length === 0) {
@@ -28,7 +28,7 @@ function tampilkanBarang() {
 }
 
 // Mencari barang berdasarkan nama
-function cariBarang(nama) {
+function cariBarang(namaBarang, nama) {
     for (let i = 0; i < namaBarang.length; i++) {
         if (namaBarang[i].toLowerCase() === nama.toLowerCase()) {
             return i;
@@ -39,13 +39,13 @@ function cariBarang(nama) {
 }
 
 // Menambahkan barang baru
-function tambahBarang(nama, jumlah) {
+function tambahBarang(namaBarang, jumlahBarang, nama, jumlah) {
     if (nama.trim() === "") {
         console.log("Gagal: Nama barang tidak boleh kosong.");
         return false;
     }
 
-    if (cariBarang(nama) !== -1) {
+    if (cariBarang(namaBarang, nama) !== -1) {
         console.log("Gagal: Barang sudah tersedia.");
         return false;
     }
@@ -63,8 +63,8 @@ function tambahBarang(nama, jumlah) {
 }
 
 // Menghapus barang berdasarkan nama
-function hapusBarang(nama) {
-    let indeks = cariBarang(nama);
+function hapusBarang(namaBarang, jumlahBarang, nama) {
+    let indeks = cariBarang(namaBarang, nama);
 
     if (indeks === -1) {
         console.log("Gagal: Barang tidak ditemukan.");
@@ -78,29 +78,31 @@ function hapusBarang(nama) {
     return true;
 }
 
-// Enam skenario pengujian
+// Pengujian program
 console.log("=== PENGUJIAN INVENTARIS LAB ===");
 
 // Pengujian 1: Menampilkan data awal
 console.log("\nPengujian 1: Data awal");
-tampilkanBarang();
+tampilkanBarang(namaBarang, jumlahBarang);
 
 // Pengujian 2: Menambahkan barang baru
 console.log("\nPengujian 2: Tambah barang");
-tambahBarang("Monitor", 5);
-tampilkanBarang();
+tambahBarang(namaBarang, jumlahBarang, "Monitor", 5);
+tampilkanBarang(namaBarang, jumlahBarang);
 
-// Pengujian 3: Menambahkan nama kosong
-console.log("\nPengujian 3: Nama barang kosong");
-tambahBarang("   ", 3);
+// Pengujian 3: Data kosong
+console.log("\nPengujian 3: Data kosong");
+let namaBarangKosong = [];
+let jumlahBarangKosong = [];
+tampilkanBarang(namaBarangKosong, jumlahBarangKosong);
 
-// Pengujian 4: Menambahkan barang duplikat
+// Pengujian 4: Barang duplikat
 console.log("\nPengujian 4: Barang duplikat");
-tambahBarang("Mouse", 4);
+tambahBarang(namaBarang, jumlahBarang, "Mouse", 4);
 
-// Pengujian 5: Mencari barang
-console.log("\nPengujian 5: Cari barang");
-let hasilCari = cariBarang("Keyboard");
+// Pengujian 5: Mencari barang yang tidak tersedia
+console.log("\nPengujian 5: Cari barang tidak tersedia");
+let hasilCari = cariBarang(namaBarang, "Printer");
 
 if (hasilCari !== -1) {
     console.log("Barang ditemukan pada indeks:", hasilCari);
@@ -108,7 +110,11 @@ if (hasilCari !== -1) {
     console.log("Barang tidak ditemukan.");
 }
 
-// Pengujian 6: Menghapus barang
-console.log("\nPengujian 6: Hapus barang");
-hapusBarang("Monitor");
-tampilkanBarang();
+// Pengujian 6: Menghapus barang yang tidak tersedia
+console.log("\nPengujian 6: Hapus barang tidak tersedia");
+hapusBarang(namaBarang, jumlahBarang, "Printer");
+
+// Pengujian 7: Menghapus barang yang tersedia
+console.log("\nPengujian 7: Hapus barang");
+hapusBarang(namaBarang, jumlahBarang, "Monitor");
+tampilkanBarang(namaBarang, jumlahBarang);

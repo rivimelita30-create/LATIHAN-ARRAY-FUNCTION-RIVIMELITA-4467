@@ -23,9 +23,7 @@ function tampilkanNilai(nama, nilai) {
     }
 
     for (let i = 0; i < nilai.length; i++) {
-        console.log(
-            nama[i] + " : " + nilai[i]
-        );
+        console.log(nama[i] + " : " + nilai[i]);
     }
 }
 
@@ -45,7 +43,7 @@ function hitungRataRata(nilai) {
 }
 
 // Menghitung jumlah siswa yang tuntas
-function hitungJumlahTuntas(nilai) {
+function hitungJumlahTuntas(nilai, batasKetuntasan) {
     let jumlahTuntas = 0;
 
     for (let i = 0; i < nilai.length; i++) {
@@ -58,8 +56,8 @@ function hitungJumlahTuntas(nilai) {
 }
 
 // Menampilkan ringkasan hasil nilai
-function tampilkanRingkasan(nilai) {
-    let tuntas = hitungJumlahTuntas(nilai);
+function tampilkanRingkasan(nilai, batasKetuntasan) {
+    let tuntas = hitungJumlahTuntas(nilai, batasKetuntasan);
     let belumTuntas = nilai.length - tuntas;
 
     console.log("\n=== RINGKASAN NILAI ===");
@@ -73,20 +71,26 @@ function tampilkanRingkasan(nilai) {
 // PENGUJIAN 1: Menampilkan data awal
 console.log("PENGUJIAN 1: DATA AWAL");
 tampilkanNilai(namaSiswa, nilaiPraktik);
-tampilkanRingkasan(nilaiPraktik);
+tampilkanRingkasan(nilaiPraktik, batasKetuntasan);
 
 // PENGUJIAN 2: Menghitung rata-rata
 console.log("\nPENGUJIAN 2: RATA-RATA");
-console.log("Rata-rata nilai:", hitungRataRata(nilaiPraktik).toFixed(2));
+console.log(
+    "Rata-rata nilai:",
+    hitungRataRata(nilaiPraktik).toFixed(2)
+);
 
 // PENGUJIAN 3: Menghitung siswa tuntas
 console.log("\nPENGUJIAN 3: JUMLAH SISWA TUNTAS");
-console.log("Siswa tuntas:", hitungJumlahTuntas(nilaiPraktik));
+console.log(
+    "Siswa tuntas:",
+    hitungJumlahTuntas(nilaiPraktik, batasKetuntasan)
+);
 
-// PENGUJIAN 4: Menguji array kosong
+// PENGUJIAN 4: Menguji Array kosong
 console.log("\nPENGUJIAN 4: ARRAY KOSONG");
 console.log("Rata-rata:", hitungRataRata([]));
-console.log("Siswa tuntas:", hitungJumlahTuntas([]));
+console.log("Siswa tuntas:", hitungJumlahTuntas([], batasKetuntasan));
 
 // PENGUJIAN 5: Menggunakan data kedua
 console.log("\nPENGUJIAN 5: DATA KEDUA");
@@ -94,9 +98,9 @@ let namaSiswaKedua = ["Fajar", "Gita", "Hani", "Indra"];
 let nilaiKedua = [95, 60, 80, 72];
 
 tampilkanNilai(namaSiswaKedua, nilaiKedua);
-tampilkanRingkasan(nilaiKedua);
+tampilkanRingkasan(nilaiKedua, batasKetuntasan);
 
-// PENGUJIAN 6: Menampilkan hasil kelulusan setiap siswa
+// PENGUJIAN 6: Menampilkan hasil ketuntasan setiap siswa
 console.log("\nPENGUJIAN 6: STATUS KETUNTASAN");
 
 for (let i = 0; i < nilaiPraktik.length; i++) {
